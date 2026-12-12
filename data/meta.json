@@ -1,0 +1,22 @@
+{
+ "calor_bounds": [
+  [
+   8.98953946363,
+   -79.52247647443231
+  ],
+  [
+   9.009760741131648,
+   -79.49789937261946
+  ]
+ ],
+ "radio_kde_m": 100,
+ "area_estudio_ha": 309.8,
+ "parque_ha": 54.7,
+ "cobertura_m": 100,
+ "cobertura_tras_propuesta": 24,
+ "sin_cobertura": {
+  "Campo": 5,
+  "Escenario modelado": 31,
+  "Total": 36
+ }
+}

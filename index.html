@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puntos críticos de residuos – Parque Omar</title>
+<meta name="description" content="Mapa interactivo de puntos críticos de acumulación de residuos sólidos alrededor del Parque Omar, San Francisco, ciudad de Panamá.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">●</span>
+    <div>
+      <h1>Puntos críticos de residuos sólidos</h1>
+      <p>Parque Omar · San Francisco · Ciudad de Panamá</p>
+    </div>
+  </div>
+  <button id="togglePanel" class="toggle" aria-controls="panel" aria-expanded="true">Panel</button>
+</header>
+
+<main>
+  <div id="map" role="region" aria-label="Mapa"></div>
+
+  <aside id="panel">
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="capas" class="on">Capas</button>
+      <button role="tab" data-tab="stats">Estadísticas</button>
+      <button role="tab" data-tab="prop">Propuesta</button>
+      <button role="tab" data-tab="info">Acerca de</button>
+    </nav>
+
+    <section id="tab-capas" class="tab on">
+      <h2>Capas</h2>
+      <label class="chk"><input type="checkbox" id="lyRes" checked> Puntos de residuos</label>
+      <label class="chk"><input type="checkbox" id="lyCon" checked> Contenedores</label>
+      <label class="chk"><input type="checkbox" id="lyTra"> Tragantes</label>
+      <label class="chk"><input type="checkbox" id="lyCalor"> Mapa de calor y zonas críticas</label>
+      <label class="chk"><input type="checkbox" id="lyProp"> Contenedores propuestos</label>
+
+      <h2>Origen de los datos</h2>
+      <label class="chk"><input type="checkbox" class="fOrigen" value="Campo" checked> <span class="sym c-campo"></span> Campo (levantamiento con GPS)</label>
+      <label class="chk"><input type="checkbox" class="fOrigen" value="Escenario modelado" checked> <span class="sym c-mod"></span> Escenario modelado</label>
+
+      <h2>Tamaño</h2>
+      <div id="fTam"></div>
+
+      <h2>Tipo de residuo</h2>
+      <div id="fTipo"></div>
+      <div class="row-btn">
+        <button id="todos" class="link">Marcar todos</button>
+        <button id="ninguno" class="link">Ninguno</button>
+      </div>
+
+      <h2>Leyenda</h2>
+      <ul class="legend">
+        <li><span class="sym s-c t1"></span><span class="sym s-c t2"></span><span class="sym s-c t3"></span> Residuos de campo (pequeño, mediano, grande)</li>
+        <li><span class="sym s-t t1"></span><span class="sym s-t t2"></span><span class="sym s-t t3"></span> Residuos del escenario modelado</li>
+        <li><span class="sym s-sq"></span> Contenedor de campo · <span class="sym s-di"></span> Contenedor del escenario modelado</li>
+        <li><span class="sym s-tr"></span> Tragante (escenario modelado)</li>
+        <li><span class="sym s-pz"></span> Parque Omar · <span class="sym s-ar"></span> Área de estudio</li>
+      </ul>
+    </section>
+
+    <section id="tab-stats" class="tab">
+      <h2>Resumen de lo que está filtrado</h2>
+      <div id="kpis" class="kpis"></div>
+      <h3>Por tamaño</h3>
+      <div id="bTam" class="bars"></div>
+      <h3>Por tipo de residuo</h3>
+      <div id="bTipo" class="bars"></div>
+      <h3>Causa probable</h3>
+      <div id="bCausa" class="bars"></div>
+      <p class="note"><span class="sw sw-c"></span> Campo <span class="sw sw-m"></span> Escenario modelado. Cada barra muestra total (campo + modelado).</p>
+    </section>
+
+    <section id="tab-prop" class="tab">
+      <h2>Propuesta de soluciones</h2>
+      <p>Los contenedores nuevos se ubicaron con un método de <b>cobertura máxima</b>: sobre las calles se elige el sitio que deja
+        a 100 m o menos la mayor cantidad (ponderada por tamaño) de puntos que hoy no tienen un contenedor cerca.</p>
+      <p id="propResumen" class="callout"></p>
+      <h3>Contenedores propuestos</h3>
+      <ol id="listaProp" class="list"></ol>
+      <h3>Tragantes prioritarios para limpieza</h3>
+      <p class="small">Alta: obstruido o sin tapa a ≤ 30 m de un punto de residuos. Media: con obstrucción parcial junto a residuos o en una zona crítica. Los tragantes provienen del escenario modelado.</p>
+      <ol id="listaTra" class="list"></ol>
+      <h3>Otras medidas</h3>
+      <ul class="small">
+        <li>Aumentar la frecuencia de recolección en las zonas críticas Z1–Z3.</li>
+        <li>Limpieza de tragantes antes y durante la temporada lluviosa.</li>
+        <li>Señalización y vigilancia de lotes con vertido clandestino.</li>
+        <li>Campañas de horarios de sacado de basura con comercios y edificios.</li>
+      </ul>
+    </section>
+
+    <section id="tab-info" class="tab">
+      <h2>Acerca de</h2>
+      <p>Identificación y mapeo de puntos críticos de acumulación de residuos sólidos alrededor del Parque Omar (corregimiento de San Francisco, ciudad de Panamá), con QGIS y el GPS del celular (QField).</p>
+      <h3>Autores</h3>
+      <p>Luis Calderón · Luis Ortega · Cristopher Núñez · Abel Gutiérrez<br><span class="small">Grupo 6 – Ingeniería Ambiental, Universidad Tecnológica de Panamá</span></p>
+      <h3>Metodología</h3>
+      <ol class="small">
+        <li><b>Levantamiento de campo</b> (30 de noviembre y 11 de diciembre de 2026) con QField: ubicación GPS, formulario y fotografía de cada punto de residuos y contenedor.</li>
+        <li><b>Limpieza</b> de los registros (formularios vacíos y campos mal llenados).</li>
+        <li><b>Escenario modelado</b>: como la muestra de campo fue pequeña y el parque estaba limpio el día del recorrido, se generó un escenario de puntos sobre las calles reales de OpenStreetMap, <b>fuera del parque</b>, con reglas basadas en lo observado (semilla fija 2026). Se identifica con símbolos triangulares y rombos, y se puede ocultar en «Origen de los datos».</li>
+        <li><b>Análisis</b>: mapa de calor (KDE cuártico, radio <span class="kde-r"></span> m, ponderado por tamaño), zonas críticas, cobertura de 100 m de los contenedores y propuesta de nuevos contenedores.</li>
+      </ol>
+      <h3>Datos y créditos</h3>
+      <p class="small">Mapa base y calles: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Biblioteca de mapas: Leaflet. Fotografías: propias, del levantamiento de campo. Esta página no guarda ni muestra datos personales.</p>
+    </section>
+  </aside>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
